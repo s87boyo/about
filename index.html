@@ -8,11 +8,11 @@
         /* 1. 전체 배경 및 기본 폰트 설정 */
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-            background-color: #f4f4f9;
+            background-color: #f4f4f9; /* 배경색 */
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 80px 20px;
+            padding: 80px 20px; /* 위아래 여백 */
             margin: 0;
         }
 
@@ -39,8 +39,8 @@
             display: flex;
             flex-direction: column;
             width: 100%;
-            max-width: 350px;
-            gap: 15px;
+            max-width: 350px; /* 버튼의 최대 너비 */
+            gap: 15px; /* 버튼 사이의 간격 */
         }
 
         /* 4. 개별 링크 버튼 스타일 */
@@ -49,22 +49,22 @@
             padding: 18px 20px;
             background-color: #ffffff;
             color: #333;
-            text-decoration: none;
+            text-decoration: none; /* 밑줄 제거 */
             text-align: center;
             font-size: 16px;
             font-weight: bold;
-            border-radius: 12px;
+            border-radius: 12px; /* 버튼 모서리 둥글게 */
             border: 1px solid #eaeaea;
-            transition: all 0.2s ease;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
-            cursor: pointer;
+            transition: all 0.2s ease; /* 부드러운 애니메이션 */
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02); /* 살짝 그림자 */
+            cursor: pointer; /* 복사 버튼에 마우스를 올렸을 때 클릭 모양으로 변경 */
         }
 
         /* 5. 마우스를 올렸을 때(호버) 효과 */
         .link-button:hover {
-            background-color: #333333;
-            color: #ffffff;
-            transform: translateY(-2px);
+            background-color: #333333; /* 검은색으로 변경 */
+            color: #ffffff; /* 글씨는 흰색으로 */
+            transform: translateY(-2px); /* 살짝 위로 떠오르는 효과 */
             box-shadow: 0 5px 15px rgba(0,0,0,0.1);
         }
 
@@ -79,30 +79,38 @@
             color: #ffffff;
             border-color: #03C75A;
         }
+
     </style>
 </head>
 <body>
 
+    <!-- 프로필 영역 -->
     <div class="profile">
         <h1>아라</h1>
-        <p>안녕하세요. 네이버 인플루언서 아라입니다<br>메일이나 문자로 연락주시면 가장 빠릅니다.</p>
+        <p>안녕하세요. 네이버 인플루언서 아라입니다<br>메일로 연락주시면 가장 빠릅니다.</p>
     </div>
 
+    <!-- 링크 버튼 영역 -->
     <div class="links-container">
+        <!-- 1. 기본 메일 앱 연동 -->
         <a href="mailto:s87boyo@naver.com?subject=[IT테크 제휴 문의]" class="link-button">✉️ 제휴 메일 보내기 (기본 앱)</a>
         
-        <div onclick="copyText(event, 's87boyo@naver.com', '이메일')" class="link-button copy-button">📋 이메일 주소 복사하기</div>
+        <!-- 2. 이메일 주소 복사 버튼 -->
+        <div onclick="copyEmail(event)" class="link-button copy-button">📋 이메일 주소 복사하기</div>
         
-        <div onclick="copyText(event, '070-8095-7435', '전화번호')" class="link-button copy-button">📞 전화번호 복사하기</div>
-        
+        <!-- 3. 카카오톡 오픈채팅방 -->
         <a href="https://open.kakao.com/o/sdt3LIri" class="link-button" target="_blank">💬 카카오톡 오픈채팅방</a>
     </div>
 
+    <!-- 이메일 주소 복사 기능을 위한 자바스크립트 -->
     <script>
-        function copyText(event, textToCopy, type) {
+        function copyEmail(event) {
+            // 복사할 이메일 주소
+            var email = "s87boyo@naver.com";
+            
             // 임시 텍스트 영역을 만들어 복사 기능 실행
             var tempInput = document.createElement("textarea");
-            tempInput.value = textToCopy;
+            tempInput.value = email;
             document.body.appendChild(tempInput);
             tempInput.select();
             
@@ -113,21 +121,20 @@
                 var btn = event.currentTarget;
                 var originalText = btn.innerHTML;
                 
-                // 이메일인지 전화번호인지에 따라 알림 문구 변경
-                btn.innerHTML = `✅ ${type} 복사 완료! (${textToCopy})`;
+                btn.innerHTML = "✅ 복사 완료! (s87boyo@naver.com)";
                 btn.style.backgroundColor = "#03C75A";
                 btn.style.color = "#ffffff";
                 
                 // 2초 후 원래 텍스트로 복구
                 setTimeout(function() {
                     btn.innerHTML = originalText;
-                    btn.style.backgroundColor = "";
+                    btn.style.backgroundColor = ""; // 인라인 스타일 제거 (CSS 호버 효과 복구)
                     btn.style.color = "";
                 }, 2000);
                 
             } catch (err) {
                 console.error("복사 실패", err);
-                alert("복사에 실패했습니다. 수동으로 복사해주세요: " + textToCopy);
+                alert("복사에 실패했습니다. 수동으로 복사해주세요: " + email);
             }
             
             document.body.removeChild(tempInput); // 임시 텍스트 영역 제거
