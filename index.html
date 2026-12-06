@@ -93,7 +93,7 @@
     <!-- 링크 버튼 영역 -->
     <div class="links-container">
         <!-- 1. 기본 메일 앱 연동 -->
-        <a href="mailto:arablogwork@google.com?subject=[IT테크 제휴 문의]" class="link-button">✉️ 제휴 메일 보내기 (기본 앱)</a>
+        <a href="mailto:arablogwork@gmail.com?subject=[IT테크 제휴 문의]" class="link-button">✉️ 제휴 메일 보내기 (기본 앱)</a>
         
         <!-- 2. 이메일 주소 복사 버튼 -->
         <div onclick="copyEmail(event)" class="link-button copy-button">📋 이메일 주소 복사하기</div>
@@ -106,7 +106,7 @@
     <script>
         function copyEmail(event) {
             // 복사할 이메일 주소
-            var email = "arablogwork@google.com";
+            var email = "arablogwork@gmail.com";
             
             // 임시 텍스트 영역을 만들어 복사 기능 실행
             var tempInput = document.createElement("textarea");
@@ -121,7 +121,7 @@
                 var btn = event.currentTarget;
                 var originalText = btn.innerHTML;
                 
-                btn.innerHTML = "✅ 복사 완료! (arablogwork@google.com)";
+                btn.innerHTML = "✅ 복사 완료! (arablogwork@gmail.com)";
                 btn.style.backgroundColor = "#03C75A";
                 btn.style.color = "#ffffff";
                 
